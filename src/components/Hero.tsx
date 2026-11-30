@@ -69,7 +69,7 @@ export const Hero: React.FC<HeroProps> = ({ onContactClick, onExploreCad }) => {
 
       {/* Single-column centered caption & studio note beneath the full-width frame */}
       <div className="w-full max-w-[960px] mx-auto px-6 sm:px-8 pt-5 text-center">
-        <p className="text-[11px] sm:text-[12px] text-[#6b6757] font-normal tracking-[0.02em]">
+        <p className="text-[12px] sm:text-[13px] text-[#6b6757] font-normal tracking-[0.02em]">
           fig. 01 — Ristrutturazione con ampliamento volumetrico su terreno scosceso, Castagnola (Lugano), 2025. Rilievo laser scanner 3D e allestimento domanda di costruzione.
         </p>
       </div>

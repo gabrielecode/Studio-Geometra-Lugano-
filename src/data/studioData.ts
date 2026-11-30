@@ -15,7 +15,7 @@ export interface Project {
   title: string;
   location: string;
   category: 'residenziale' | 'commerciale' | 'topografia' | 'catasto';
-  projectType: 'nuova_costruzione' | 'ristrutturazione' | 'frazionamento';
+  projectType?: 'nuova_costruzione' | 'ristrutturazione' | 'frazionamento';
   year: string;
   image: string;
   aspect: string;
@@ -24,8 +24,8 @@ export interface Project {
   procedura: string;
   strumento: string;
   mappale: string;
-  currentMilestone: string;
-  milestones: MilestoneProgress[];
+  currentMilestone?: string;
+  milestones?: MilestoneProgress[];
 }
 
 export interface MilestoneDefinition {
@@ -165,7 +165,7 @@ export const PROJECT_TYPES: ProjectTypeDefinition[] = [
 export const PROJECTS: Project[] = [
   {
     id: 'villa-castagnola',
-    title: 'Ristrutturazione & Ampliamento Villa Liberty',
+    title: 'Ristrutturazione e ampliamento Villa Liberty',
     location: 'Castagnola-Cassarate, Lugano',
     category: 'residenziale',
     projectType: 'nuova_costruzione',
@@ -188,7 +188,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'residenza-collina-oro',
-    title: 'Frazionamento Catastale & Picchettamento',
+    title: 'Frazionamento catastale e picchettamento',
     location: 'Montagnola, Collina d’Oro',
     category: 'catasto',
     projectType: 'frazionamento',
@@ -211,7 +211,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'attico-lugano-centro',
-    title: 'Riqualificazione Interna Attico con Terrazza',
+    title: 'Riqualificazione interna attico con terrazza',
     location: 'Riva Caccia, Lugano Centro',
     category: 'residenziale',
     projectType: 'ristrutturazione',
@@ -234,7 +234,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'facciata-castagnola',
-    title: 'Rilievo Conservativo & Nuova Facciata Lago',
+    title: 'Rilievo conservativo e nuova facciata lago',
     location: 'Sentiero di Gandria, Castagnola',
     category: 'residenziale',
     projectType: 'nuova_costruzione',
@@ -257,7 +257,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'cantiere-san-salvatore',
-    title: 'Monitoraggio Deformometrico & Punti Fissi',
+    title: 'Monitoraggio deformometrico e punti fissi',
     location: 'Paradiso, Lugano',
     category: 'topografia',
     projectType: 'nuova_costruzione',
@@ -280,7 +280,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'spazio-commerciale-nassa',
-    title: 'Riconversione Negozio & Galleria Storica',
+    title: 'Riconversione negozio e galleria storica',
     location: 'Via Nassa, Lugano',
     category: 'commerciale',
     projectType: 'ristrutturazione',
@@ -316,7 +316,7 @@ export interface ServiceItem {
 export const SERVICES: ServiceItem[] = [
   {
     number: '01',
-    title: 'Rilievi Topografici & Scansioni Laser 3D',
+    title: 'Rilievi topografici e scansioni laser 3D',
     subtitle: 'Nuvole di punti millimetriche e modelli CAD/BIM per edifici e terreni complessi',
     description: 'Acquisiamo la realtà geometrica di fabbricati esistenti, rustici, terreni scoscesi e lotti edificabili. La precisione evita contestazioni e sorprese durante la fase di progettazione e scavo.',
     deliverables: [
@@ -330,7 +330,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     number: '02',
-    title: 'Domande di Costruzione & Pratiche Edilizie',
+    title: 'Domande di costruzione e pratiche edilizie',
     subtitle: 'Iter autorizzativo completo secondo la Legge Edilizia Cantonale (LE / RLE)',
     description: 'Gestiamo l’intera procedura edilizia per nuove costruzioni, ristrutturazioni, cambi di destinazione e ampliamenti. Dalla verifica degli indici di Piano Regolatore al deposito degli atti all’Ufficio Tecnico.',
     deliverables: [
@@ -344,21 +344,21 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     number: '03',
-    title: 'Perizie Estimative & Valutazioni Immobiliari',
+    title: 'Perizie estimative e valutazioni immobiliari',
     subtitle: 'Stime certificate del valore venale e di reddito per banche e privati',
     description: 'Perizie asseverate redatte secondo gli standard svizzeri (SVI / SECS). Fondamentali per richieste ipotecarie, compravendite, divisioni successorie o aggiornamenti fiscali.',
     deliverables: [
       'Relazione di stima con metodo del valore reale e del valore reddituale',
       'Analisi comparativa del mercato immobiliare del Luganese',
       'Verifica conformità edilizia e indici residui non sfruttati',
-      'Documento asseverato riconosciuto da tutti gli istituti bancari svizzeri'
+      'Documento asseverato riconosciuto dai principali istituti bancari'
     ],
     benefici: 'Valutazione oggettiva che protegge il valore del vostro patrimonio.',
     normativa: 'Standard SVI (Associazione Svizzera degli Esperti Immobiliari).'
   },
   {
     number: '04',
-    title: 'Frazionamenti & Catasto Terreni',
+    title: 'Frazionamenti e catasto terreni',
     subtitle: 'Mutazioni di registro fondiario, picchettamenti di confine e servitù',
     description: 'Risolviamo incertezze sui confini di proprietà, prepariamo i piani per divisioni ereditarie e vendite parziali di fondi, e formalizziamo le servitù di condotta o di passaggio.',
     deliverables: [
@@ -372,7 +372,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     number: '05',
-    title: 'Direzione Lavori & Controllo Cantiere',
+    title: 'Direzione lavori e controllo cantiere',
     subtitle: 'Verifica della rispondenza progettuale, computi metrici e contabilità opere',
     description: 'Affianchiamo il committente durante le fasi esecutive. Monitoriamo il rispetto dei costi, dei tempi e della qualità esecutiva degli artigiani locali, coordinando il collaudo finale.',
     deliverables: [
@@ -412,13 +412,13 @@ export const MUNICIPALITIES: MunicipalityRule[] = [
   },
   {
     id: 'castagnola',
-    name: 'Lugano (Castagnola - Gandria - Ruvigliana)',
+    name: 'Lugano (Castagnola – Gandria – Ruvigliana)',
     district: 'Luganese',
     zoneInfo: 'Zona collinare residenziale estensiva R2 / R3',
     typicalIS: '0.40 – 0.60',
     typicalIO: '25% – 30%',
     altezzaGronda: 'Max 7.50 m / 10.50 m',
-    distanzaConfine: 'Min. 4.00 m (muri di sostegno h > 1.50m soggetti a licenza)',
+    distanzaConfine: 'Min. 4.00 m (muri di sostegno h > 1.50 m soggetti a licenza)',
     note: 'Vincoli paesaggistici lacustri rigorosi e pendenze da verificare con DTM.'
   },
   {

@@ -3,14 +3,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { 
-  Project, 
-  PROJECTS, 
-  TIMELINE_MILESTONES, 
-  PROJECT_TYPES, 
-  MilestoneDefinition 
+import {
+  Project,
+  PROJECTS,
+  TIMELINE_MILESTONES,
+  PROJECT_TYPES,
+  MilestoneDefinition
 } from '../data/studioData';
 
 export const ProjectsGrid: React.FC = () => {
@@ -18,6 +18,25 @@ export const ProjectsGrid: React.FC = () => {
   const [activeMilestoneId, setActiveMilestoneId] = useState<string | null>('rilievo');
   const [selectedFilter, setSelectedFilter] = useState<string>('tutti');
   const [activeProject, setActiveProject] = useState<Project | null>(null);
+
+  useEffect(() => {
+    if (!activeProject) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveProject(null);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeProject]);
 
   const filters = [
     { id: 'tutti', label: 'tutti gli interventi' },
@@ -45,7 +64,7 @@ export const ProjectsGrid: React.FC = () => {
         <span className="text-[13px] sm:text-[14px] uppercase font-semibold text-[#2c2b26] tracking-signature block">
           INTERVENTI RECENTI · ARCHIVIO PROGETTI
         </span>
-        <p className="mt-2 text-[12px] sm:text-[13px] text-[#807c6b] max-w-[52ch] mx-auto">
+        <p className="mt-2 text-[13px] text-[#6b6757] max-w-[52ch] mx-auto">
           Rilievi eseguiti, pratiche autorizzate e cantieri seguiti nel Luganese per proprietari privati e imprese.
         </p>
       </div>
@@ -58,11 +77,11 @@ export const ProjectsGrid: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-4 mb-8">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-mono tracking-wider uppercase text-[#807c6b]">
+              <span className="text-[12px] font-mono tracking-wider uppercase text-[#6b6757]">
                 VISUALIZZATORE ITER PROGETTUALE
               </span>
               <span className="text-[#c0c2c1]">·</span>
-              <span className="text-[11px] font-mono text-[#6a93c1]">
+              <span className="text-[12px] font-mono text-[#6a93c1]">
                 CANTON TICINO (LE/RLE)
               </span>
             </div>
@@ -72,8 +91,8 @@ export const ProjectsGrid: React.FC = () => {
           </div>
 
           {/* Project-Type Switcher (Unboxed text buttons, no pill enclosures) */}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px]">
-            <span className="text-[#807c6b] font-medium">Tipologia:</span>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px]">
+            <span className="text-[#6b6757] font-medium">Tipologia:</span>
             {PROJECT_TYPES.map(pt => (
               <button
                 key={pt.id}
@@ -88,7 +107,7 @@ export const ProjectsGrid: React.FC = () => {
                 className={`cursor-pointer transition-colors ${
                   selectedProjectType === pt.id
                     ? 'text-[#2c2b26] font-semibold border-b border-[#2c2b26]'
-                    : 'text-[#807c6b] hover:text-[#2c2b26]'
+                    : 'text-[#6b6757] hover:text-[#2c2b26]'
                 }`}
               >
                 {pt.label}
@@ -104,7 +123,7 @@ export const ProjectsGrid: React.FC = () => {
 
           {/* Sequence Nodes */}
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 relative z-10">
-            {TIMELINE_MILESTONES.map((milestone, idx) => {
+            {TIMELINE_MILESTONES.map((milestone) => {
               const isHighlightedForType = activeTypeConfig.milestoneInEvidenza.includes(milestone.id);
               const isSelected = activeMilestoneId === milestone.id;
 
@@ -120,13 +139,13 @@ export const ProjectsGrid: React.FC = () => {
                 >
                   {/* Node Marker & Number */}
                   <div className="flex items-center gap-2 mb-2 sm:mb-3">
-                    <div 
+                    <div
                       className={`w-[34px] h-[34px] flex items-center justify-center font-mono text-[12px] font-medium transition-colors duration-200 ${
                         isSelected
                           ? 'bg-[#2c2b26] text-[#ffffff]'
                           : isHighlightedForType
                             ? 'bg-[#ffffff] text-[#2c2b26] border border-[#2c2b26]'
-                            : 'bg-[#ffffff] text-[#807c6b] border border-[#c0c2c1]'
+                            : 'bg-[#ffffff] text-[#6b6757] border border-[#c0c2c1]'
                       }`}
                     >
                       {milestone.number}
@@ -142,7 +161,7 @@ export const ProjectsGrid: React.FC = () => {
                     }`}>
                       {milestone.title}
                     </span>
-                    <span className="text-[11px] font-mono text-[#807c6b] mt-0.5">
+                    <span className="text-[12px] font-mono text-[#6b6757] mt-0.5">
                       {milestone.tempoStimato}
                     </span>
                   </div>
@@ -165,7 +184,7 @@ export const ProjectsGrid: React.FC = () => {
             >
               {/* Left Column: Description & Narrative */}
               <div className="md:col-span-7 space-y-2">
-                <div className="flex items-center gap-2 text-[11px] font-mono uppercase text-[#807c6b]">
+                <div className="flex flex-wrap items-center gap-2 text-[12px] font-mono uppercase text-[#6b6757]">
                   <span>Fase {activeMilestone.number}</span>
                   <span>·</span>
                   <span className="text-[#2c2b26] font-semibold">{activeMilestone.title}</span>
@@ -177,17 +196,17 @@ export const ProjectsGrid: React.FC = () => {
                   {activeMilestone.descrizione}
                 </p>
 
-                <div className="pt-2 text-[12px] text-[#807c6b]">
+                <div className="pt-2 text-[13px] text-[#6b6757]">
                   <strong className="text-[#2c2b26] font-medium">Elaborato principale fornito:</strong> {activeMilestone.deliverablePrincipale}
                 </div>
               </div>
 
               {/* Right Column: Exact Swiss Surveyor Checklist */}
               <div className="md:col-span-5 bg-[#fcfdfd] p-3.5 border border-[#c0c2c1]/30">
-                <span className="text-[11px] font-semibold text-[#2c2b26] uppercase font-mono tracking-wider block mb-2">
+                <span className="text-[12px] font-semibold text-[#2c2b26] uppercase font-mono tracking-wider block mb-2">
                   Punti di controllo e verifiche sul campo:
                 </span>
-                <ul className="space-y-1.5 text-[12px] text-[#807c6b]">
+                <ul className="space-y-1.5 text-[13px] text-[#6b6757]">
                   {activeMilestone.chiaviControllo.map((item, cIdx) => (
                     <li key={cIdx} className="flex items-start gap-2">
                       <span className="text-[#6a93c1] font-mono shrink-0">→</span>
@@ -213,7 +232,7 @@ export const ProjectsGrid: React.FC = () => {
             className={`cursor-pointer transition-colors duration-200 lowercase ${
               selectedFilter === f.id
                 ? 'text-[#2c2b26] font-semibold border-b border-[#2c2b26]'
-                : 'text-[#807c6b] hover:text-[#2c2b26]'
+                : 'text-[#6b6757] hover:text-[#2c2b26]'
             }`}
           >
             {f.label}
@@ -241,15 +260,16 @@ export const ProjectsGrid: React.FC = () => {
                 src={project.image}
                 alt={project.title}
                 referrerPolicy="no-referrer"
+                loading="lazy"
                 className="w-full h-auto aspect-[16/10] object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.02]"
               />
-              <div className="absolute top-3 right-3 text-[10px] font-mono text-[#2c2b26] bg-[#ffffff]/90 px-2 py-0.5 tracking-wider uppercase">
+              <div className="absolute top-3 right-3 text-[11px] font-mono text-[#2c2b26] bg-[#ffffff]/90 px-2 py-0.5 tracking-wider uppercase">
                 {project.year}
               </div>
             </div>
 
             {/* Content & Metadata (Clean unboxed text, typographic separators) */}
-            <div className="mt-3 flex items-baseline justify-between text-[11px] text-[#807c6b]">
+            <div className="mt-3 flex items-baseline justify-between text-[12px] text-[#6b6757]">
               <span>{project.location}</span>
               <span className="font-mono">{project.mappale}</span>
             </div>
@@ -258,41 +278,45 @@ export const ProjectsGrid: React.FC = () => {
               {project.title}
             </h3>
 
-            <p className="mt-1.5 text-[13px] text-[#807c6b] line-clamp-2 leading-relaxed">
+            <p className="mt-1.5 text-[13px] text-[#6b6757] line-clamp-2 leading-relaxed">
               {project.description}
             </p>
 
             {/* Mini Linear Milestone Sequence on the Card */}
-            <div className="mt-3 pt-3 border-t border-[#c0c2c1]/30">
-              <div className="flex items-center justify-between text-[10px] font-mono text-[#807c6b] mb-1">
-                <span>AVANZAMENTO ITER</span>
-                <span className="text-[#2c2b26] font-medium">{project.currentMilestone}</span>
-              </div>
+            {project.milestones && project.milestones.length > 0 && (
+              <div className="mt-3 pt-3 border-t border-[#c0c2c1]/30">
+                <div className="flex items-center justify-between text-[11px] font-mono text-[#6b6757] mb-1">
+                  <span>AVANZAMENTO ITER</span>
+                  {project.currentMilestone && (
+                    <span className="text-[#2c2b26] font-medium">{project.currentMilestone}</span>
+                  )}
+                </div>
 
-              {/* Progress Line with milestone dots */}
-              <div className="flex items-center gap-1.5 w-full">
-                {project.milestones.map((m, mIdx) => (
-                  <div key={mIdx} className="flex-1 flex flex-col items-center">
-                    <div 
-                      className={`w-full h-[2px] transition-colors ${
-                        m.status === 'completato' 
-                          ? 'bg-[#2c2b26]' 
-                          : m.status === 'in_corso' 
-                            ? 'bg-[#6a93c1]' 
-                            : 'bg-[#c0c2c1]/40'
-                      }`}
-                      title={`${m.stage}: ${m.status}`}
-                    />
-                    <span className="text-[9px] font-mono text-[#807c6b] mt-1 hidden sm:block truncate">
-                      {m.stage === 'Istruttoria' ? 'Modine' : m.stage}
-                    </span>
-                  </div>
-                ))}
+                {/* Progress Line with milestone dots */}
+                <div className="flex items-center gap-1.5 w-full">
+                  {project.milestones.map((m, mIdx) => (
+                    <div key={mIdx} className="flex-1 flex flex-col items-center">
+                      <div
+                        className={`w-full h-[2px] transition-colors ${
+                          m.status === 'completato'
+                            ? 'bg-[#2c2b26]'
+                            : m.status === 'in_corso'
+                              ? 'bg-[#6a93c1]'
+                              : 'bg-[#c0c2c1]/40'
+                        }`}
+                        title={`${m.stage}: ${m.status}`}
+                      />
+                      <span className="text-[11px] font-mono text-[#6b6757] mt-1 hidden sm:block truncate">
+                        {m.stage === 'Istruttoria' ? 'Modine' : m.stage}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Action text link */}
-            <div className="mt-3 flex items-center gap-2 text-[12px] font-medium text-[#2c2b26] group-hover:text-[#6a93c1] transition-colors">
+            <div className="mt-3 flex items-center gap-2 text-[13px] font-medium text-[#2c2b26] group-hover:text-[#6a93c1] transition-colors">
               <span>esamina dettagli tecnici & milestone</span>
               <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
             </div>
@@ -305,11 +329,14 @@ export const ProjectsGrid: React.FC = () => {
       {/* ========================================================================= */}
       <AnimatePresence>
         {activeProject && (
-          <div 
+          <div
             className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#2c2b26]/50 backdrop-blur-[2px]"
             onClick={() => setActiveProject(null)}
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
@@ -320,10 +347,10 @@ export const ProjectsGrid: React.FC = () => {
               {/* Top Bar inside modal */}
               <div className="flex items-start justify-between border-b border-[#c0c2c1]/40 pb-4">
                 <div>
-                  <span className="text-[11px] uppercase font-semibold text-[#807c6b] tracking-[0.15em] block">
+                  <span className="text-[12px] uppercase font-semibold text-[#6b6757] tracking-[0.15em] block">
                     SCHEDA TECNICA · {activeProject.category.toUpperCase()}
                   </span>
-                  <h2 className="text-[20px] sm:text-[24px] font-bold text-[#2c2b26] mt-1">
+                  <h2 id="project-modal-title" className="text-[20px] sm:text-[24px] font-bold text-[#2c2b26] mt-1">
                     {activeProject.title}
                   </h2>
                 </div>
@@ -348,55 +375,57 @@ export const ProjectsGrid: React.FC = () => {
               </div>
 
               {/* Technical Specifications Grid */}
-              <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-y border-[#c0c2c1]/40 text-[12px]">
+              <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-y border-[#c0c2c1]/40 text-[13px]">
                 <div>
-                  <span className="text-[#807c6b] block text-[11px]">Ubicazione</span>
+                  <span className="text-[#6b6757] block text-[12px]">Ubicazione</span>
                   <span className="font-semibold text-[#2c2b26]">{activeProject.location}</span>
                 </div>
                 <div>
-                  <span className="text-[#807c6b] block text-[11px]">Mappale RF</span>
+                  <span className="text-[#6b6757] block text-[12px]">Mappale RF</span>
                   <span className="font-mono text-[#2c2b26]">{activeProject.mappale}</span>
                 </div>
                 <div>
-                  <span className="text-[#807c6b] block text-[11px]">Superficie fondo</span>
+                  <span className="text-[#6b6757] block text-[12px]">Superficie fondo</span>
                   <span className="font-mono text-[#2c2b26]">{activeProject.superficie}</span>
                 </div>
                 <div>
-                  <span className="text-[#807c6b] block text-[11px]">Anno collaudo</span>
+                  <span className="text-[#6b6757] block text-[12px]">Anno</span>
                   <span className="font-mono text-[#2c2b26]">{activeProject.year}</span>
                 </div>
               </div>
 
               {/* Timeline Sequence Breakdown inside the Modal */}
-              <div className="mt-6 pt-2">
-                <span className="text-[11px] uppercase font-mono tracking-wider text-[#807c6b] block mb-3">
-                  Cronoprogramma & Milestone Raggiunte
-                </span>
+              {activeProject.milestones && activeProject.milestones.length > 0 && (
+                <div className="mt-6 pt-2">
+                  <span className="text-[12px] uppercase font-mono tracking-wider text-[#6b6757] block mb-3">
+                    Cronoprogramma & Milestone Raggiunte
+                  </span>
 
-                <div className="space-y-2 border-l border-[#c0c2c1]/40 pl-4">
-                  {activeProject.milestones.map((milestone, idx) => (
-                    <div key={idx} className="relative text-[13px] text-[#2c2b26]">
-                      {/* Node bullet */}
-                      <div className={`absolute -left-[21px] top-1.5 w-2 h-2 ${
-                        milestone.status === 'completato' ? 'bg-[#2c2b26]' : 'bg-[#6a93c1]'
-                      }`} />
-                      
-                      <div className="flex items-baseline justify-between gap-2">
-                        <strong className="font-medium text-[#2c2b26]">{milestone.stage}</strong>
-                        <span className="text-[11px] font-mono text-[#807c6b]">{milestone.date}</span>
+                  <div className="space-y-2 border-l border-[#c0c2c1]/40 pl-4">
+                    {activeProject.milestones.map((milestone, idx) => (
+                      <div key={idx} className="relative text-[13px] text-[#2c2b26]">
+                        {/* Node bullet */}
+                        <div className={`absolute -left-[21px] top-1.5 w-2 h-2 ${
+                          milestone.status === 'completato' ? 'bg-[#2c2b26]' : 'bg-[#6a93c1]'
+                        }`} />
+
+                        <div className="flex items-baseline justify-between gap-2">
+                          <strong className="font-medium text-[#2c2b26]">{milestone.stage}</strong>
+                          <span className="text-[12px] font-mono text-[#6b6757]">{milestone.date}</span>
+                        </div>
+                        <p className="text-[13px] text-[#6b6757] mt-0.5">
+                          {milestone.deliverable}
+                        </p>
                       </div>
-                      <p className="text-[12px] text-[#807c6b] mt-0.5">
-                        {milestone.deliverable}
-                      </p>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Detailed Narrative */}
               <div className="mt-6 space-y-3 text-[14px] text-[#2c2b26] leading-relaxed border-t border-[#c0c2c1]/30 pt-4">
                 <p>{activeProject.description}</p>
-                <div className="text-[13px] text-[#807c6b] space-y-1.5 bg-[#fcfdfd] p-4 border border-[#c0c2c1]/30">
+                <div className="text-[13px] text-[#6b6757] space-y-1.5 bg-[#fcfdfd] p-4 border border-[#c0c2c1]/30">
                   <p><strong className="text-[#2c2b26]">Procedura edilizia:</strong> {activeProject.procedura}</p>
                   <p><strong className="text-[#2c2b26]">Strumentazione utilizzata:</strong> {activeProject.strumento}</p>
                 </div>
@@ -407,7 +436,7 @@ export const ProjectsGrid: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveProject(null)}
-                  className="text-[14px] font-medium text-[#2c2b26] hover:text-[#6a93c1] transition-colors"
+                  className="text-[14px] font-medium text-[#2c2b26] hover:text-[#6a93c1] transition-colors cursor-pointer"
                 >
                   chiudi scheda [esc] ←
                 </button>

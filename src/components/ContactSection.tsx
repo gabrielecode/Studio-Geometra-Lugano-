@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 interface ContactSectionProps {
   initialMessage?: string;
@@ -18,8 +18,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMessage =
     richiestaSopralluogo: false
   });
 
-  const [activeDistrict, setActiveDistrict] = useState<'centro' | 'castagnola' | 'collina' | 'paradiso'>('centro');
   const [formStatus, setFormStatus] = useState<'idle' | 'success' | 'error'>('idle');
+
+  useEffect(() => {
+    if (initialMessage) {
+      setFormData((prev) => ({ ...prev, messaggio: initialMessage }));
+      setFormStatus('idle');
+    }
+  }, [initialMessage]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,7 +34,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMessage =
       return;
     }
 
-    // In a real application this posts to the studio endpoint
     setFormStatus('success');
   };
 
@@ -39,7 +44,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMessage =
         <span className="text-[13px] sm:text-[14px] uppercase font-semibold text-[#2c2b26] tracking-signature block">
           CONTATTI & SEDE A LUGANO
         </span>
-        <p className="mt-2 text-[12px] sm:text-[13px] text-[#807c6b] max-w-[50ch] mx-auto">
+        <p className="mt-2 text-[13px] text-[#6b6757] max-w-[50ch] mx-auto">
           Discutiamo il vostro progetto edilizio, la perizia di stima o il rilievo catastale. Riceviamo su appuntamento in centro a Lugano o direttamente sul fondo.
         </p>
       </div>
@@ -49,41 +54,42 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMessage =
         <div className="md:col-span-6 flex flex-col space-y-8">
           <div className="space-y-2">
             <h3 className="text-[20px] font-bold text-[#2c2b26]">
-              Studio Geometra Solari & Associati
+              Studio Geometra Solari
             </h3>
-            <div className="text-[14px] text-[#807c6b] space-y-1">
+            <div className="text-[14px] text-[#6b6757] space-y-1">
               <p>Via Pretorio 14, 6900 Lugano, Svizzera</p>
               <p>Uffici a 250 m dall’autosilo Balestra e dal Municipio di Lugano</p>
-              <p className="pt-2 text-[#2c2b26] font-medium font-mono text-[14px]">+41 91 922 41 80</p>
-              <p className="text-[#2c2b26]">info@geometrasolari.ch</p>
+              <p className="pt-2 text-[#2c2b26] font-medium font-mono text-[14px]">+41 91 000 00 00</p>
+              <p className="text-[#2c2b26]">info@esempio.ch</p>
             </div>
-            <div className="pt-2 text-[12px] text-[#807c6b]">
-              <p>Orario studio: Lunedì – Venerdì, 08:00 – 12:00 / 13:30 – 18:00</p>
-              <p>Iscrizione OTIA n. 2841 · Albo Geometri Cantone Ticino</p>
+            <div className="pt-2 text-[13px] text-[#6b6757]">
+              <p>Orario studio: lunedì–venerdì, 08:00–12:00 / 13:30–18:00</p>
+              <p>Iscrizione OTIA n. 0000 · Albo Geometri Cantone Ticino</p>
             </div>
           </div>
 
           {/* Minimalist Single-Line Form: 1px bottom border only */}
-          <form onSubmit={handleSubmit} className="space-y-6 pt-4 border-t border-[#c0c2c1]/40">
+          <form noValidate onSubmit={handleSubmit} className="space-y-6 pt-4 border-t border-[#c0c2c1]/40">
             {/* Field 1: Nome e Cognome */}
             <div className="flex flex-col space-y-1">
-              <label htmlFor="nome" className="text-[11px] uppercase tracking-[0.22em] text-[#807c6b] font-medium">
+              <label htmlFor="nome" className="text-[12px] uppercase tracking-[0.22em] text-[#6b6757] font-medium">
                 Nome e Cognome / Ragione Sociale
               </label>
               <input
                 id="nome"
                 type="text"
+                autoComplete="name"
                 required
                 value={formData.nome}
                 onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
                 placeholder="es. Marco Rossi o Edilcostruzioni Sagl"
-                className="w-full bg-transparent border-b border-[#c0c2c1] py-1.5 text-[15px] text-[#2c2b26] focus:border-[#2c2b26] placeholder-[#c0c2c1] transition-colors"
+                className="w-full bg-transparent border-b border-[#c0c2c1] py-1.5 text-[15px] text-[#2c2b26] focus:border-[#2c2b26] placeholder-[#8a8778] transition-colors"
               />
             </div>
 
             {/* Field 2: Recapito telefonico o email */}
             <div className="flex flex-col space-y-1">
-              <label htmlFor="recapito" className="text-[11px] uppercase tracking-[0.22em] text-[#807c6b] font-medium">
+              <label htmlFor="recapito" className="text-[12px] uppercase tracking-[0.22em] text-[#6b6757] font-medium">
                 Recapito telefonico o Email
               </label>
               <input
@@ -93,29 +99,29 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMessage =
                 value={formData.recapito}
                 onChange={(e) => setFormData({ ...formData, recapito: e.target.value })}
                 placeholder="es. +41 79 123 45 67 oppure email@esempio.ch"
-                className="w-full bg-transparent border-b border-[#c0c2c1] py-1.5 text-[15px] text-[#2c2b26] focus:border-[#2c2b26] placeholder-[#c0c2c1] transition-colors"
+                className="w-full bg-transparent border-b border-[#c0c2c1] py-1.5 text-[15px] text-[#2c2b26] focus:border-[#2c2b26] placeholder-[#8a8778] transition-colors"
               />
             </div>
 
-            {/* Field 3: Comune dell'immobile / Mappale */}
+            {/* Field 3: Comune dell’immobile / Mappale */}
             <div className="flex flex-col space-y-1">
-              <label htmlFor="comuneMappale" className="text-[11px] uppercase tracking-[0.22em] text-[#807c6b] font-medium">
-                Comune dell'immobile o Mappale RF (se noto)
+              <label htmlFor="comuneMappale" className="text-[12px] uppercase tracking-[0.22em] text-[#6b6757] font-medium">
+                Comune dell’immobile o Mappale RF (se noto)
               </label>
               <input
                 id="comuneMappale"
                 type="text"
                 value={formData.comuneMappale}
                 onChange={(e) => setFormData({ ...formData, comuneMappale: e.target.value })}
-                placeholder="es. Castagnola RF 1482 o Collina d'Oro"
-                className="w-full bg-transparent border-b border-[#c0c2c1] py-1.5 text-[15px] text-[#2c2b26] focus:border-[#2c2b26] placeholder-[#c0c2c1] transition-colors"
+                placeholder="es. Castagnola RF 1482 o Collina d’Oro"
+                className="w-full bg-transparent border-b border-[#c0c2c1] py-1.5 text-[15px] text-[#2c2b26] focus:border-[#2c2b26] placeholder-[#8a8778] transition-colors"
               />
             </div>
 
             {/* Field 4: Breve descrizione intervento */}
             <div className="flex flex-col space-y-1">
-              <label htmlFor="messaggio" className="text-[11px] uppercase tracking-[0.22em] text-[#807c6b] font-medium">
-                Descrizione sintetica dell'intervento o quesito
+              <label htmlFor="messaggio" className="text-[12px] uppercase tracking-[0.22em] text-[#6b6757] font-medium">
+                Descrizione sintetica dell’intervento o quesito
               </label>
               <textarea
                 id="messaggio"
@@ -123,7 +129,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMessage =
                 value={formData.messaggio}
                 onChange={(e) => setFormData({ ...formData, messaggio: e.target.value })}
                 placeholder="es. Ristrutturazione villa con ampliamento; richiesta rilievo e domanda di costruzione."
-                className="w-full bg-transparent border-b border-[#c0c2c1] py-1.5 text-[15px] text-[#2c2b26] focus:border-[#2c2b26] placeholder-[#c0c2c1] transition-colors resize-none"
+                className="w-full bg-transparent border-b border-[#c0c2c1] py-1.5 text-[15px] text-[#2c2b26] focus:border-[#2c2b26] placeholder-[#8a8778] transition-colors resize-none"
               />
             </div>
 
@@ -136,7 +142,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMessage =
 
             {formStatus === 'success' ? (
               <div className="py-3 text-[14px] text-[#2c2b26] bg-[#fcfdfd] border border-[#c0c2c1]/40 px-4">
-                Richiesta registrata con successo. Il geometra Solari vi contatterà entro 24 ore lavorative per concordare il sopralluogo tecnico.
+                Richiesta registrata con successo. Il geometra Solari vi contatterà entro 24 ore lavorative per concordare il sopralluogo tecnico (demo: nessun dato viene inviato)
               </div>
             ) : (
               /* No Button Cliché! Plain text link CTA with thin arrow glyph */
@@ -155,11 +161,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMessage =
         {/* Right Column: Minimalist Architectural Vector Map of Lugano (~md:col-span-6) */}
         <div className="md:col-span-6 flex flex-col">
           <div className="flex items-baseline justify-between mb-2">
-            <span className="text-[11px] uppercase font-mono tracking-wider text-[#807c6b]">
+            <span className="text-[12px] uppercase font-mono tracking-wider text-[#6b6757]">
               LOCALIZZAZIONE & DISTRETTO LUGANESE
             </span>
-            <span className="text-[10px] font-mono text-[#807c6b]">
-              CH1903+ 2'717'450 / 1'095'820
+            <span className="text-[11px] font-mono text-[#6b6757]">
+              LV95 · E 2’717’450 · N 1’095’820
             </span>
           </div>
 
@@ -188,16 +194,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMessage =
 
               {/* Monte San Salvatore contour */}
               <path d="M 60,375 Q 110,270 170,375" fill="none" stroke="#c0c2c1" strokeWidth="0.75" strokeDasharray="3 3" />
-              <text x="95" y="360" fill="#807c6b" fontSize="8" fontFamily="sans-serif">M.te San Salvatore</text>
+              <text x="95" y="360" fill="#6b6757" fontSize="8" fontFamily="sans-serif">M.te San Salvatore</text>
 
               {/* Monte Brè contour */}
               <path d="M 370,120 Q 430,30 490,140" fill="none" stroke="#c0c2c1" strokeWidth="0.75" strokeDasharray="3 3" />
-              <text x="420" y="70" fill="#807c6b" fontSize="8" fontFamily="sans-serif">Monte Brè</text>
+              <text x="420" y="70" fill="#6b6757" fontSize="8" fontFamily="sans-serif">Monte Brè</text>
 
               {/* Urban Grid Lines (Lugano Centro) */}
               <g stroke="#c0c2c1" strokeWidth="0.75" opacity="0.8">
                 {/* Riva Caccia & Lungolago */}
-                <path d="M 120,220 Q 180,230 240,210 T 320,185" fill="none" stroke="#807c6b" strokeWidth="1.25" />
+                <path d="M 120,220 Q 180,230 240,210 T 320,185" fill="none" stroke="#6b6757" strokeWidth="1.25" />
                 <line x1="210" y1="130" x2="210" y2="215" />
                 <line x1="240" y1="120" x2="240" y2="210" />
                 <line x1="170" y1="150" x2="260" y2="150" />
@@ -208,14 +214,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMessage =
 
               {/* District Text Labels */}
               <text x="215" y="125" fill="#2c2b26" fontSize="9" fontWeight="bold">LUGANO CENTRO</text>
-              <text x="340" y="170" fill="#807c6b" fontSize="8">Castagnola</text>
-              <text x="70" y="220" fill="#807c6b" fontSize="8">Paradiso</text>
-              <text x="140" y="90" fill="#807c6b" fontSize="8">Massagno</text>
-              <text x="30" y="130" fill="#807c6b" fontSize="8">Collina d’Oro →</text>
+              <text x="340" y="170" fill="#6b6757" fontSize="8">Castagnola</text>
+              <text x="70" y="220" fill="#6b6757" fontSize="8">Paradiso</text>
+              <text x="140" y="90" fill="#6b6757" fontSize="8">Massagno</text>
+              <text x="30" y="130" fill="#6b6757" fontSize="8">Collina d’Oro →</text>
 
               {/* Parco Ciani Green Area Outline */}
               <path d="M 270,180 Q 300,165 315,190 T 275,210 Z" fill="#eef2ee" stroke="#c0c2c1" strokeWidth="0.5" />
-              <text x="280" y="195" fill="#807c6b" fontSize="7">Parco Ciani</text>
+              <text x="280" y="195" fill="#6b6757" fontSize="7">Parco Ciani</text>
 
               {/* Studio Location Pin (Via Pretorio 14) */}
               <g transform="translate(235, 142)">
@@ -229,7 +235,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMessage =
             </svg>
 
             {/* Floating coordinates badge */}
-            <div className="absolute bottom-2 left-2 right-2 bg-[#ffffff]/90 px-3 py-1.5 flex items-center justify-between text-[11px] font-mono text-[#807c6b] border-t border-[#c0c2c1]/40">
+            <div className="absolute bottom-2 left-2 right-2 bg-[#ffffff]/90 px-3 py-1.5 flex items-center justify-between text-[12px] font-mono text-[#6b6757] border-t border-[#c0c2c1]/40">
               <span>Raggio operativo: Distretto di Lugano e Sottoceneri</span>
               <a
                 href="https://maps.google.com/?q=Via+Pretorio+14,+6900+Lugano"
@@ -243,10 +249,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMessage =
           </div>
 
           {/* District Highlights */}
-          <div className="mt-4 grid grid-cols-2 gap-3 text-[12px] text-[#807c6b]">
+          <div className="mt-4 grid grid-cols-2 gap-3 text-[13px] text-[#6b6757]">
             <div className="border-l border-[#c0c2c1]/50 pl-3">
               <strong className="text-[#2c2b26] block">Accessibilità studio:</strong>
-              5 minuti a piedi dalla stazione FFS di Lugano; fermata TPL "Piazza Riforma / Pretorio".
+              circa 10 minuti a piedi dalla stazione FFS di Lugano; fermata TPL «Piazza Riforma / Pretorio».
             </div>
             <div className="border-l border-[#c0c2c1]/50 pl-3">
               <strong className="text-[#2c2b26] block">Sopralluoghi in cantiere:</strong>

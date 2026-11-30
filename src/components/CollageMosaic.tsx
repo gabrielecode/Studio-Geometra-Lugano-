@@ -20,7 +20,7 @@ export const CollageMosaic: React.FC<CollageMosaicProps> = () => {
         <span className="text-[13px] sm:text-[14px] uppercase font-semibold text-[#2c2b26] tracking-signature block">
           COMPOSIZIONE & RILIEVI NEL PAESAGGIO
         </span>
-        <p className="mt-2 text-[12px] sm:text-[13px] text-[#807c6b] max-w-[50ch] mx-auto">
+        <p className="mt-2 text-[12px] sm:text-[13px] text-[#6b6757] max-w-[50ch] mx-auto">
           La documentazione del cantiere ticinese: rilievo strumentale, materia edificata e disegno catastale in un’unica visione ordinata.
         </p>
       </div>
@@ -44,10 +44,11 @@ export const CollageMosaic: React.FC<CollageMosaicProps> = () => {
                 src="/src/assets/images/surveyor_instrument_site_1796033839681.jpg"
                 alt="Stazione totale Leica sul cantiere a Paradiso con vista Monte San Salvatore"
                 referrerPolicy="no-referrer"
+                loading="lazy"
                 className="w-full h-auto aspect-[1/1.38] object-cover transition-transform duration-500 ease-editorial hover:scale-[1.02]"
               />
             </div>
-            <div className="mt-1.5 text-[11px] text-[#807c6b] tracking-[0.02em]">
+            <div className="mt-1.5 text-[12px] text-[#6b6757] tracking-[0.02em]">
               fig. 02 — Stazione totale Leica TS16. Stazionamento caposaldo Paradiso.
             </div>
           </motion.div>
@@ -67,10 +68,11 @@ export const CollageMosaic: React.FC<CollageMosaicProps> = () => {
                 src="/src/assets/images/renovated_ticino_residence_1796033840410.jpg"
                 alt="Residenza contemporanea in pietra naturale e intonaco di calce nel Luganese"
                 referrerPolicy="no-referrer"
+                loading="lazy"
                 className="w-full h-auto aspect-[16/9] object-cover transition-transform duration-500 ease-editorial hover:scale-[1.02]"
               />
             </div>
-            <div className="mt-1.5 text-[11px] text-[#807c6b] tracking-[0.02em]">
+            <div className="mt-1.5 text-[12px] text-[#6b6757] tracking-[0.02em]">
               fig. 03 — Residenza monofamiliare a mezza costa. Frazionamento e perizia estimativa.
             </div>
           </motion.div>
@@ -86,7 +88,7 @@ export const CollageMosaic: React.FC<CollageMosaicProps> = () => {
             <blockquote className="font-serif italic text-[17px] sm:text-[18px] text-[#2c2b26] leading-[1.6] max-w-[28ch] text-left transition-colors duration-300 hover:text-[#6a93c1]">
               «Il territorio ticinese non ammette approssimazioni: tra vincoli di Piano Regolatore e pendenze di collina, la precisione del rilievo è la sola garanzia per proteggere l’investimento del committente.»
             </blockquote>
-            <div className="mt-3 text-[11px] text-[#807c6b] tracking-[0.02em] font-sans not-italic text-left">
+            <div className="mt-3 text-[12px] text-[#6b6757] tracking-[0.02em] font-sans not-italic text-left">
               — Luca Solari, Geometra diplomato federale OTIA Lugano
             </div>
           </motion.div>
@@ -112,10 +114,11 @@ export const CollageMosaic: React.FC<CollageMosaicProps> = () => {
                 src="/src/assets/images/interior_renovation_oak_1796033842265.jpg"
                 alt="Riqualificazione interna attico a Lugano con parquet in rovere chiaro e vista lago"
                 referrerPolicy="no-referrer"
+                loading="lazy"
                 className="w-full h-auto aspect-[16/9] object-cover transition-transform duration-500 ease-editorial hover:scale-[1.02]"
               />
             </div>
-            <div className="mt-1.5 text-[11px] text-[#807c6b] tracking-[0.02em]">
+            <div className="mt-1.5 text-[12px] text-[#6b6757] tracking-[0.02em]">
               fig. 04 — Ristrutturazione interna residenziale. Rilievo d’interni e procedura di notifica art. 6 RLE.
             </div>
           </motion.div>
@@ -136,10 +139,11 @@ export const CollageMosaic: React.FC<CollageMosaicProps> = () => {
                 src="/src/assets/images/renovated_ticino_residence_1796033840410.jpg"
                 alt="Dettaglio muratura in pietra di granito locale e travi a vista"
                 referrerPolicy="no-referrer"
+                loading="lazy"
                 className="w-full h-auto aspect-[4/3] object-cover object-bottom transition-transform duration-500 ease-editorial hover:scale-[1.02]"
               />
             </div>
-            <div className="mt-1.5 text-[11px] text-[#807c6b] tracking-[0.02em]">
+            <div className="mt-1.5 text-[12px] text-[#6b6757] tracking-[0.02em]">
               fig. 05 — Particolare muratura a secco risanata e rispetto distanze dai confini.
             </div>
           </motion.div>
@@ -171,7 +175,7 @@ export const CollageMosaic: React.FC<CollageMosaicProps> = () => {
                 <line x1="240" y1="10" x2="240" y2="210" stroke="#c0c2c1" strokeWidth="0.5" strokeDasharray="2 2" />
 
                 {/* Cadastral Lot Boundary */}
-                <polygon points="40,190 90,30 270,45 290,180" fill="none" stroke="#807c6b" strokeWidth="1" strokeDasharray="4 2" />
+                <polygon points="40,190 90,30 270,45 290,180" fill="none" stroke="#6b6757" strokeWidth="1" strokeDasharray="4 2" />
 
                 {/* Architectural Building Walls */}
                 <rect x="95" y="60" width="130" height="90" fill="none" stroke="#2c2b26" strokeWidth="1.5" />
@@ -179,24 +183,24 @@ export const CollageMosaic: React.FC<CollageMosaicProps> = () => {
                 <line x1="160" y1="60" x2="160" y2="150" stroke="#2c2b26" strokeWidth="0.75" />
 
                 {/* Dimension marks */}
-                <text x="135" y="52" fill="#807c6b" fontSize="7" fontFamily="monospace">14.80 m</text>
-                <text x="232" y="110" fill="#807c6b" fontSize="7" fontFamily="monospace">9.60 m</text>
+                <text x="135" y="52" fill="#6b6757" fontSize="7" fontFamily="monospace">14.80 m</text>
+                <text x="232" y="110" fill="#6b6757" fontSize="7" fontFamily="monospace">9.60 m</text>
                 <text x="50" y="175" fill="#6a93c1" fontSize="7" fontFamily="monospace">RF 1482</text>
                 <text x="110" y="90" fill="#2c2b26" fontSize="7" fontFamily="sans-serif">soggiorno</text>
                 <text x="175" y="90" fill="#2c2b26" fontSize="7" fontFamily="sans-serif">cucina</text>
-                <text x="110" y="135" fill="#807c6b" fontSize="6" fontFamily="sans-serif">h = 2.70 m</text>
+                <text x="110" y="135" fill="#6b6757" fontSize="6" fontFamily="sans-serif">h = 2.70 m</text>
 
                 {/* Elevation benchmark pin */}
                 <circle cx="95" cy="60" r="2.5" fill="#2c2b26" />
                 <text x="70" y="62" fill="#2c2b26" fontSize="7" fontFamily="monospace">+324.50</text>
               </svg>
 
-              <div className="flex items-center justify-between text-[10px] text-[#807c6b] font-mono border-t border-[#c0c2c1]/30 pt-1.5">
+              <div className="flex items-center justify-between text-[11px] text-[#6b6757] font-mono border-t border-[#c0c2c1]/30 pt-1.5">
                 <span>SCALA 1:200</span>
                 <span>PIANO REGOLATORE · LUGANO</span>
               </div>
             </div>
-            <div className="mt-1.5 text-[11px] text-[#807c6b] tracking-[0.02em]">
+            <div className="mt-1.5 text-[12px] text-[#6b6757] tracking-[0.02em]">
               fig. 06 — Rilievo geometrico plano-altimetrico. Disegno d’archivio per domanda di costruzione.
             </div>
           </motion.div>
@@ -216,10 +220,11 @@ export const CollageMosaic: React.FC<CollageMosaicProps> = () => {
                 src="/src/assets/images/dominant_lake_villa_facade_1796033841745.jpg"
                 alt="Facciata villa contemporanea sul lago di Lugano con riflesso delle acque e pietra naturale"
                 referrerPolicy="no-referrer"
+                loading="lazy"
                 className="w-full h-auto aspect-[4/3] object-cover transition-transform duration-500 ease-editorial hover:scale-[1.015]"
               />
             </div>
-            <div className="mt-1.5 text-[11px] text-[#807c6b] tracking-[0.02em]">
+            <div className="mt-1.5 text-[12px] text-[#6b6757] tracking-[0.02em]">
               fig. 07 — Opera compiuta: Villa Castagnola. Monitoraggio geodetico e collaudo finale secondo norme SIA.
             </div>
           </motion.div>

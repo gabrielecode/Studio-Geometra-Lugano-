@@ -9,10 +9,10 @@ export const CadInspector: React.FC = () => {
   const [sliderPosition, setSliderPosition] = useState(52); // Percentage
   const [isDragging, setIsDragging] = useState(false);
   const [mouseCoords, setMouseCoords] = useState({
-    easting: "2'717'480.25",
-    northing: "1'095'821.60",
-    height: "328.40",
-    slope: "22.4"
+    easting: '2’717’480.25',
+    northing: '1’095’821.60',
+    height: '328.40',
+    slope: '22.4'
   });
 
   const [activeLayers, setActiveLayers] = useState({
@@ -24,33 +24,81 @@ export const CadInspector: React.FC = () => {
 
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = Math.max(0, Math.min(e.clientX - rect.left, rect.width));
-    const y = Math.max(0, Math.min(e.clientY - rect.top, rect.height));
-    const percent = (x / rect.width) * 100;
+  const updateFromClientPoint = useCallback(
+    (clientX: number, clientY: number, shouldUpdateSlider: boolean) => {
+      if (!containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
+      const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
+      const y = Math.max(0, Math.min(clientY - rect.top, rect.height));
+      const percent = (x / rect.width) * 100;
 
-    if (isDragging) {
-      setSliderPosition(Math.round(percent));
+      if (shouldUpdateSlider) {
+        setSliderPosition(Math.round(percent));
+      }
+
+      // Compute realistic Swiss LV95 coordinates based on cursor offset
+      const baseE = 2717450 + (x / rect.width) * 60;
+      const baseN = 1095800 + ((rect.height - y) / rect.height) * 45;
+      const baseH = 318.5 + ((rect.height - y) / rect.height) * 16.5;
+      const slopeVal = 18.5 + (y / rect.height) * 8.2;
+
+      setMouseCoords({
+        easting: baseE
+          .toLocaleString('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          .replace(/'/g, '’'),
+        northing: baseN
+          .toLocaleString('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          .replace(/'/g, '’'),
+        height: baseH.toFixed(2),
+        slope: slopeVal.toFixed(1)
+      });
+    },
+    []
+  );
+
+  const handlePointerDown = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      setIsDragging(true);
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore if pointer capture is unavailable
+      }
+      updateFromClientPoint(e.clientX, e.clientY, true);
+    },
+    [updateFromClientPoint]
+  );
+
+  const handlePointerUp = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    setIsDragging(false);
+    try {
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      // Ignore if pointer capture is unavailable
     }
+  }, []);
 
-    // Compute realistic Swiss LV95 coordinates based on cursor offset
-    const baseE = 2717450 + (x / rect.width) * 60;
-    const baseN = 1095800 + ((rect.height - y) / rect.height) * 45;
-    const baseH = 318.5 + ((rect.height - y) / rect.height) * 16.5;
-    const slopeVal = 18.5 + (y / rect.height) * 8.2;
+  const handlePointerMove = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      updateFromClientPoint(e.clientX, e.clientY, isDragging);
+    },
+    [isDragging, updateFromClientPoint]
+  );
 
-    setMouseCoords({
-      easting: baseE.toLocaleString('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-      northing: baseN.toLocaleString('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-      height: baseH.toFixed(2),
-      slope: slopeVal.toFixed(1)
-    });
-  }, [isDragging]);
+  const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setSliderPosition((prev) => Math.max(0, prev - 5));
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      setSliderPosition((prev) => Math.min(100, prev + 5));
+    }
+  }, []);
 
   const toggleLayer = (layer: keyof typeof activeLayers) => {
-    setActiveLayers(prev => ({ ...prev, [layer]: !prev[layer] }));
+    setActiveLayers((prev) => ({ ...prev, [layer]: !prev[layer] }));
   };
 
   return (
@@ -60,19 +108,27 @@ export const CadInspector: React.FC = () => {
         <span className="text-[13px] sm:text-[14px] uppercase font-semibold text-[#2c2b26] tracking-signature block">
           TAVOLO DA RILIEVO · CAD & REALTÀ
         </span>
-        <p className="mt-2 text-[12px] sm:text-[13px] text-[#807c6b] max-w-[50ch] mx-auto">
+        <p className="mt-2 text-[13px] text-[#6b6757] max-w-[50ch] mx-auto">
           Trascina il cursore orizzontale per confrontare la fotografia dell’intervento con il rilievo topografico vettoriale e i limiti catastali di Lugano.
         </p>
       </div>
 
       {/* Main Interactive Comparison Stage */}
-      <div 
+      <div
         ref={containerRef}
-        onPointerDown={() => setIsDragging(true)}
-        onPointerUp={() => setIsDragging(false)}
-        onPointerLeave={() => setIsDragging(false)}
+        role="slider"
+        tabIndex={0}
+        aria-label="Confronto fotografia e rilievo CAD"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={sliderPosition}
+        onKeyDown={handleKeyDown}
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
         onPointerMove={handlePointerMove}
-        className="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-[#ffffff] select-none cursor-ew-resize overflow-hidden"
+        style={{ touchAction: 'pan-y' }}
+        className="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-[#ffffff] select-none cursor-ew-resize overflow-hidden focus-visible:outline-2 focus-visible:outline-[#6a93c1] focus-visible:outline-offset-3"
       >
         {/* Layer 1: Photographic Reality (Underneath) */}
         <div className="absolute inset-0 w-full h-full pointer-events-none">
@@ -80,25 +136,26 @@ export const CadInspector: React.FC = () => {
             src="/src/assets/images/dominant_lake_villa_facade_1796033841745.jpg"
             alt="Stato di fatto - Villa con affaccio sul lago di Lugano"
             referrerPolicy="no-referrer"
+            loading="lazy"
             className="w-full h-full object-cover"
           />
-          <div className="absolute top-4 left-4 text-[10px] sm:text-[11px] text-[#ffffff] bg-[#2c2b26]/75 px-2 py-0.5 tracking-wider font-mono">
+          <div className="absolute top-4 left-4 text-[11px] text-[#ffffff] bg-[#2c2b26]/75 px-2 py-0.5 tracking-wider font-mono">
             FOTOGRAFIA STATO DI FATTO
           </div>
         </div>
 
-        {/* Layer 2: Precision CAD Vector Overlay (Clipped by slider position) */}
-        <div 
-          className="absolute inset-0 w-full h-full overflow-hidden bg-[#fcfdfd] pointer-events-none transition-none"
-          style={{ width: `${sliderPosition}%` }}
+        {/* Layer 2: Precision CAD Vector Overlay (Clipped via clipPath, no width resize) */}
+        <div
+          className="absolute inset-0 w-full h-full overflow-hidden bg-[#fcfdfd] pointer-events-none"
+          style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
         >
           {/* Faint background architectural paper grid */}
           <div className="absolute inset-0 w-full h-full opacity-35 bg-[linear-gradient(to_right,#c0c2c1_1px,transparent_1px),linear-gradient(to_bottom,#c0c2c1_1px,transparent_1px)] bg-[size:32px_32px]" />
 
           {/* SVG Vector Cadastral Survey */}
-          <svg 
-            viewBox="0 0 960 540" 
-            className="absolute inset-0 w-[960px] max-w-none h-full object-cover"
+          <svg
+            viewBox="0 0 960 540"
+            className="absolute inset-0 w-full h-full"
             preserveAspectRatio="xMidYMid slice"
           >
             {/* Coordinate Grid (LV95) */}
@@ -111,31 +168,31 @@ export const CadInspector: React.FC = () => {
                 <line x1="0" y1="140" x2="960" y2="140" />
                 <line x1="0" y1="320" x2="960" y2="320" />
                 <line x1="0" y1="460" x2="960" y2="460" />
-                <text x="165" y="24" fill="#807c6b" fontSize="9" fontFamily="monospace">E 2'717'460</text>
-                <text x="385" y="24" fill="#807c6b" fontSize="9" fontFamily="monospace">E 2'717'480</text>
-                <text x="625" y="24" fill="#807c6b" fontSize="9" fontFamily="monospace">E 2'717'500</text>
-                <text x="12" y="136" fill="#807c6b" fontSize="9" fontFamily="monospace">N 1'095'830</text>
-                <text x="12" y="316" fill="#807c6b" fontSize="9" fontFamily="monospace">N 1'095'810</text>
+                <text x="165" y="24" fill="#6b6757" fontSize="9" fontFamily="monospace">E 2’717’460</text>
+                <text x="385" y="24" fill="#6b6757" fontSize="9" fontFamily="monospace">E 2’717’480</text>
+                <text x="625" y="24" fill="#6b6757" fontSize="9" fontFamily="monospace">E 2’717’500</text>
+                <text x="12" y="136" fill="#6b6757" fontSize="9" fontFamily="monospace">N 1’095’830</text>
+                <text x="12" y="316" fill="#6b6757" fontSize="9" fontFamily="monospace">N 1’095’810</text>
               </g>
             )}
 
             {/* Topographic Contour Lines (Isoipse) */}
             {activeLayers.contours && (
-              <g fill="none" stroke="#807c6b" strokeWidth="1" opacity="0.7">
+              <g fill="none" stroke="#6b6757" strokeWidth="1" opacity="0.7">
                 <path d="M 0,480 Q 240,430 480,450 T 960,420" />
-                <text x="70" y="468" fill="#807c6b" fontSize="8" fontFamily="monospace">315.00 m</text>
+                <text x="70" y="468" fill="#6b6757" fontSize="8" fontFamily="monospace">315.00 m</text>
 
                 <path d="M 0,390 Q 280,340 540,360 T 960,330" />
-                <text x="70" y="378" fill="#807c6b" fontSize="8" fontFamily="monospace">320.00 m</text>
+                <text x="70" y="378" fill="#6b6757" fontSize="8" fontFamily="monospace">320.00 m</text>
 
                 <path d="M 0,290 Q 220,250 500,270 T 960,230" strokeWidth="1.25" stroke="#2c2b26" />
                 <text x="70" y="280" fill="#2c2b26" fontSize="9" fontFamily="monospace" fontWeight="bold">325.00 m (Direttrice)</text>
 
                 <path d="M 0,190 Q 260,160 520,180 T 960,140" />
-                <text x="70" y="180" fill="#807c6b" fontSize="8" fontFamily="monospace">330.00 m</text>
+                <text x="70" y="180" fill="#6b6757" fontSize="8" fontFamily="monospace">330.00 m</text>
 
                 <path d="M 0,100 Q 240,80 500,90 T 960,60" />
-                <text x="70" y="92" fill="#807c6b" fontSize="8" fontFamily="monospace">335.00 m</text>
+                <text x="70" y="92" fill="#6b6757" fontSize="8" fontFamily="monospace">335.00 m</text>
               </g>
             )}
 
@@ -143,14 +200,14 @@ export const CadInspector: React.FC = () => {
             {activeLayers.boundaries && (
               <g>
                 {/* Parcel Boundary Polygon */}
-                <polygon 
-                  points="140,510 260,110 740,85 860,490" 
-                  fill="rgba(106, 147, 193, 0.04)" 
-                  stroke="#6a93c1" 
-                  strokeWidth="2" 
-                  strokeDasharray="8 4" 
+                <polygon
+                  points="140,510 260,110 740,85 860,490"
+                  fill="rgba(106, 147, 193, 0.04)"
+                  stroke="#6a93c1"
+                  strokeWidth="2"
+                  strokeDasharray="8 4"
                 />
-                
+
                 {/* Boundary Terminal Pins */}
                 <circle cx="140" cy="510" r="4" fill="#2c2b26" stroke="#ffffff" strokeWidth="1.5" />
                 <circle cx="260" cy="110" r="4" fill="#2c2b26" stroke="#ffffff" strokeWidth="1.5" />
@@ -163,20 +220,20 @@ export const CadInspector: React.FC = () => {
                 <text x="460" y="210" fill="#2c2b26" fontSize="14" fontWeight="bold" letterSpacing="0.1em">
                   RF MAPPALE 1482 · CASTAGNOLA
                 </text>
-                <text x="460" y="228" fill="#807c6b" fontSize="10" fontFamily="monospace">
-                  Superficie nominale: 1'420.50 m² · R2
+                <text x="460" y="228" fill="#6b6757" fontSize="10" fontFamily="monospace">
+                  Superficie nominale: 1’420.50 m² · R2
                 </text>
 
-                {/* Legal distance from border limit (arretramento 4.00m) */}
-                <polygon 
-                  points="180,480 290,140 700,120 810,460" 
-                  fill="none" 
-                  stroke="#c0c2c1" 
-                  strokeWidth="1" 
-                  strokeDasharray="4 2" 
+                {/* Legal distance from border limit (arretramento 4.00 m) */}
+                <polygon
+                  points="180,480 290,140 700,120 810,460"
+                  fill="none"
+                  stroke="#c0c2c1"
+                  strokeWidth="1"
+                  strokeDasharray="4 2"
                 />
-                <text x="300" y="160" fill="#807c6b" fontSize="8" fontFamily="monospace">
-                  LINEA ARRETRAMENTO MIN. 4.00m (ART. 32 PR LUGANO)
+                <text x="300" y="160" fill="#6b6757" fontSize="8" fontFamily="monospace">
+                  LINEA ARRETRAMENTO MIN. 4.00 m (ART. 32 PR LUGANO)
                 </text>
               </g>
             )}
@@ -204,72 +261,76 @@ export const CadInspector: React.FC = () => {
                 </g>
 
                 {/* Laser Cloud Density Badge */}
-                <text x="560" y="520" fill="#807c6b" fontSize="9" fontFamily="monospace">
-                  SCANSIONE 3D RTC360 · 4.2M PUNTI · PRECISIONE ±1.2mm
+                <text x="560" y="520" fill="#6b6757" fontSize="9" fontFamily="monospace">
+                  SCANSIONE 3D RTC360 · 4.2M PUNTI · PRECISIONE ±1.2 mm
                 </text>
               </g>
             )}
           </svg>
 
           {/* Badge indicator on top-left of CAD side */}
-          <div className="absolute top-4 left-4 text-[10px] sm:text-[11px] text-[#2c2b26] bg-[#ffffff] border border-[#c0c2c1]/60 px-2 py-0.5 tracking-wider font-mono">
+          <div className="absolute top-4 left-4 text-[11px] text-[#2c2b26] bg-[#ffffff] border border-[#c0c2c1]/60 px-2 py-0.5 tracking-wider font-mono">
             RILIEVO TOPOGRAFICO VETTORIALE (DWG/BIM)
           </div>
         </div>
 
         {/* Vertical Hairline Divider & Thumb Handle */}
-        <div 
+        <div
           className="absolute top-0 bottom-0 w-[1px] bg-[#2c2b26] pointer-events-none z-20"
           style={{ left: `${sliderPosition}%` }}
         >
-          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 bg-[#ffffff] border border-[#2c2b26] flex items-center justify-center text-[10px] font-mono text-[#2c2b26] shadow-none">
+          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 bg-[#ffffff] border border-[#2c2b26] flex items-center justify-center text-[11px] font-mono text-[#2c2b26] shadow-none">
             ↔
           </div>
         </div>
       </div>
 
       {/* Surveyor Metadata Readout & Layer Controls */}
-      <div className="mt-4 pt-4 border-t border-[#c0c2c1]/40 flex flex-col md:flex-row md:items-center justify-between gap-4 text-[12px]">
+      <div className="mt-4 pt-4 border-t border-[#c0c2c1]/40 flex flex-col md:flex-row md:items-center justify-between gap-4 text-[13px]">
         {/* Layer Toggles (Unboxed text buttons, no pill enclosures) */}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[#807c6b]">
-          <span className="text-[#2c2b26] font-medium text-[11px] uppercase tracking-wider">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[#6b6757]">
+          <span className="text-[#2c2b26] font-medium text-[12px] uppercase tracking-wider">
             Layer visibili:
           </span>
           <button
             type="button"
+            aria-pressed={activeLayers.contours}
             onClick={() => toggleLayer('contours')}
-            className={`cursor-pointer transition-colors ${activeLayers.contours ? 'text-[#2c2b26] font-medium' : 'text-[#c0c2c1] line-through'}`}
+            className={`cursor-pointer transition-colors ${activeLayers.contours ? 'text-[#2c2b26] font-medium' : 'text-[#6b6757] line-through'}`}
           >
             isoipse & quote
           </button>
           <span className="text-[#c0c2c1]">·</span>
           <button
             type="button"
+            aria-pressed={activeLayers.boundaries}
             onClick={() => toggleLayer('boundaries')}
-            className={`cursor-pointer transition-colors ${activeLayers.boundaries ? 'text-[#2c2b26] font-medium' : 'text-[#c0c2c1] line-through'}`}
+            className={`cursor-pointer transition-colors ${activeLayers.boundaries ? 'text-[#2c2b26] font-medium' : 'text-[#6b6757] line-through'}`}
           >
             confini rf 1482
           </button>
           <span className="text-[#c0c2c1]">·</span>
           <button
             type="button"
+            aria-pressed={activeLayers.heights}
             onClick={() => toggleLayer('heights')}
-            className={`cursor-pointer transition-colors ${activeLayers.heights ? 'text-[#2c2b26] font-medium' : 'text-[#c0c2c1] line-through'}`}
+            className={`cursor-pointer transition-colors ${activeLayers.heights ? 'text-[#2c2b26] font-medium' : 'text-[#6b6757] line-through'}`}
           >
             quote di colmo
           </button>
           <span className="text-[#c0c2c1]">·</span>
           <button
             type="button"
+            aria-pressed={activeLayers.grid}
             onClick={() => toggleLayer('grid')}
-            className={`cursor-pointer transition-colors ${activeLayers.grid ? 'text-[#2c2b26] font-medium' : 'text-[#c0c2c1] line-through'}`}
+            className={`cursor-pointer transition-colors ${activeLayers.grid ? 'text-[#2c2b26] font-medium' : 'text-[#6b6757] line-through'}`}
           >
             rete lv95
           </button>
         </div>
 
         {/* Tabular Coordinates Telemetry */}
-        <div className="font-mono tabular-nums text-[11px] text-[#807c6b] flex flex-wrap items-center gap-3">
+        <div className="font-mono tabular-nums text-[12px] text-[#6b6757] flex flex-wrap items-center gap-3">
           <span>CH1903+ / LV95:</span>
           <span className="text-[#2c2b26]">E {mouseCoords.easting}</span>
           <span className="text-[#2c2b26]">N {mouseCoords.northing}</span>

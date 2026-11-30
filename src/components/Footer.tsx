@@ -17,19 +17,22 @@ export const Footer: React.FC = () => {
       <div className="w-full h-[1px] bg-[#c0c2c1]/40 mb-8" />
 
       {/* Minimal footer content: Left-aligned row of taupe text links and copyright */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 text-left text-[12px] text-[#807c6b]">
+      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 text-left text-[13px] text-[#6b6757]">
         {/* Left: Copyright & Official credentials */}
         <div className="space-y-1">
           <p className="text-[#2c2b26] font-medium">
-            © 2026 Studio Geometra Solari & Associati — Lugano
+            © 2026 Studio Geometra Solari — Lugano
           </p>
-          <p className="text-[11px]">
-            Membro OTIA n. 2841 · Iscritto all’Albo Geometri del Cantone Ticino · CH-501.1.018.420-9
+          <p className="text-[12px]">
+            Membro OTIA n. 0000 · Iscritto all’Albo Geometri del Cantone Ticino
+          </p>
+          <p className="text-[12px]">
+            Sito dimostrativo: nome, recapiti, iscrizioni e dati sono fittizi.
           </p>
         </div>
 
         {/* Right: Small taupe text links */}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px]">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
           <button
             type="button"
             onClick={() => scrollTo('studio')}

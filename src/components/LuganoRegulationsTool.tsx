@@ -89,8 +89,8 @@ export const LuganoRegulationsTool: React.FC<LuganoRegulationsToolProps> = ({ on
         <span className="text-[13px] sm:text-[14px] uppercase font-semibold text-[#2c2b26] tracking-signature block">
           VERIFICA REQUISITI & PIANI REGOLATORI
         </span>
-        <p className="mt-2 text-[12px] sm:text-[13px] text-[#807c6b] max-w-[50ch] mx-auto">
-          Consulta i parametri orientativi del Piano Regolatore per il tuo comune nel Luganese e scopri la procedura necessaria.
+        <p className="mt-2 text-[13px] text-[#6b6757] max-w-[50ch] mx-auto">
+          Consulta i parametri orientativi del Piano Regolatore per il vostro comune nel Luganese e scopri la procedura necessaria.
         </p>
       </div>
 
@@ -98,7 +98,7 @@ export const LuganoRegulationsTool: React.FC<LuganoRegulationsToolProps> = ({ on
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10 text-left">
         {/* Intervention selector */}
         <div>
-          <label className="text-[11px] uppercase tracking-[0.22em] text-[#807c6b] font-semibold block mb-2">
+          <label className="text-[12px] uppercase tracking-[0.22em] text-[#6b6757] font-semibold block mb-2">
             1. Tipologia di intervento
           </label>
           <div className="flex flex-col space-y-1.5">
@@ -106,11 +106,12 @@ export const LuganoRegulationsTool: React.FC<LuganoRegulationsToolProps> = ({ on
               <button
                 key={key}
                 type="button"
+                aria-pressed={interventionType === key}
                 onClick={() => setInterventionType(key)}
                 className={`text-left text-[14px] py-1.5 px-2 transition-colors cursor-pointer ${
                   interventionType === key
                     ? 'font-semibold text-[#2c2b26] border-l border-[#2c2b26] pl-3'
-                    : 'text-[#807c6b] hover:text-[#2c2b26]'
+                    : 'text-[#6b6757] hover:text-[#2c2b26]'
                 }`}
               >
                 {val.label}
@@ -121,19 +122,20 @@ export const LuganoRegulationsTool: React.FC<LuganoRegulationsToolProps> = ({ on
 
         {/* Municipality selector */}
         <div>
-          <label className="text-[11px] uppercase tracking-[0.22em] text-[#807c6b] font-semibold block mb-2">
-            2. Comune o quartiere dell'immobile
+          <label className="text-[12px] uppercase tracking-[0.22em] text-[#6b6757] font-semibold block mb-2">
+            2. Comune o quartiere dell’immobile
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {MUNICIPALITIES.map((mun) => (
               <button
                 key={mun.id}
                 type="button"
+                aria-pressed={selectedMunicipalityId === mun.id}
                 onClick={() => setSelectedMunicipalityId(mun.id)}
-                className={`text-left text-[13px] py-1.5 px-2 transition-colors cursor-pointer truncate ${
+                className={`text-left text-[13px] py-1.5 px-2 transition-colors cursor-pointer ${
                   selectedMunicipalityId === mun.id
                     ? 'font-semibold text-[#2c2b26] border-l border-[#2c2b26] pl-2.5'
-                    : 'text-[#807c6b] hover:text-[#2c2b26]'
+                    : 'text-[#6b6757] hover:text-[#2c2b26]'
                 }`}
               >
                 {mun.name}
@@ -148,7 +150,7 @@ export const LuganoRegulationsTool: React.FC<LuganoRegulationsToolProps> = ({ on
         {/* Left: Administrative Procedure Summary */}
         <div className="md:col-span-7 space-y-4">
           <div>
-            <span className="text-[11px] uppercase font-mono tracking-wider text-[#807c6b] block">
+            <span className="text-[12px] uppercase font-mono tracking-wider text-[#6b6757] block">
               Procedura autorizzativa cantonale (LE / RLE)
             </span>
             <h4 className="text-[17px] font-bold text-[#2c2b26] mt-1">
@@ -158,20 +160,20 @@ export const LuganoRegulationsTool: React.FC<LuganoRegulationsToolProps> = ({ on
 
           <div className="grid grid-cols-2 gap-4 text-[13px] pt-2 border-t border-[#c0c2c1]/30">
             <div>
-              <span className="text-[#807c6b] block text-[11px]">Tempi medi istruttoria</span>
+              <span className="text-[#6b6757] block text-[12px]">Tempi medi istruttoria</span>
               <span className="font-semibold text-[#2c2b26]">{activeIntervention.tempi}</span>
             </div>
             <div>
-              <span className="text-[#807c6b] block text-[11px]">Modine di cantiere</span>
+              <span className="text-[#6b6757] block text-[12px]">Modine di cantiere</span>
               <span className="font-medium text-[#2c2b26]">{activeIntervention.modine}</span>
             </div>
           </div>
 
           <div className="pt-2">
-            <span className="text-[11px] font-semibold text-[#2c2b26] uppercase tracking-wider block mb-2 font-mono">
+            <span className="text-[12px] font-semibold text-[#2c2b26] uppercase tracking-wider block mb-2 font-mono">
               Elaborati obbligatori per il comune di {selectedMunicipality.name}:
             </span>
-            <ul className="space-y-1 text-[12px] text-[#807c6b]">
+            <ul className="space-y-1 text-[13px] text-[#6b6757]">
               {activeIntervention.documenti.map((doc, idx) => (
                 <li key={idx} className="flex items-start gap-2">
                   <span className="text-[#6a93c1] font-mono shrink-0">·</span>
@@ -185,37 +187,40 @@ export const LuganoRegulationsTool: React.FC<LuganoRegulationsToolProps> = ({ on
         {/* Right: Typical PR zone indices for the selected municipality */}
         <div className="md:col-span-5 bg-[#fcfdfd] p-5 border border-[#c0c2c1]/30 flex flex-col justify-between">
           <div>
-            <span className="text-[11px] font-mono uppercase text-[#807c6b] block">
-              Estratto Piano Regolatore Comunale
+            <span className="text-[12px] font-mono uppercase text-[#6b6757] block">
+              Parametri orientativi (demo)
             </span>
             <div className="text-[15px] font-bold text-[#2c2b26] mt-0.5">
               {selectedMunicipality.name}
             </div>
-            <div className="text-[12px] text-[#807c6b] mt-0.5 mb-4">
+            <div className="text-[13px] text-[#6b6757] mt-0.5 mb-4">
               {selectedMunicipality.zoneInfo}
             </div>
 
-            <div className="space-y-2 text-[12px] font-mono tabular-nums">
+            <div className="space-y-2 text-[13px] font-mono tabular-nums">
               <div className="flex justify-between border-b border-[#c0c2c1]/20 pb-1">
-                <span className="text-[#807c6b]">Indice Sfruttamento (IS):</span>
+                <span className="text-[#6b6757]">Indice Sfruttamento (IS):</span>
                 <span className="font-semibold text-[#2c2b26]">{selectedMunicipality.typicalIS}</span>
               </div>
               <div className="flex justify-between border-b border-[#c0c2c1]/20 pb-1">
-                <span className="text-[#807c6b]">Indice Occupazione (IO):</span>
+                <span className="text-[#6b6757]">Indice Occupazione (IO):</span>
                 <span className="font-semibold text-[#2c2b26]">{selectedMunicipality.typicalIO}</span>
               </div>
               <div className="flex justify-between border-b border-[#c0c2c1]/20 pb-1">
-                <span className="text-[#807c6b]">Altezza max gronda:</span>
+                <span className="text-[#6b6757]">Altezza max gronda:</span>
                 <span className="font-semibold text-[#2c2b26]">{selectedMunicipality.altezzaGronda}</span>
               </div>
               <div className="flex justify-between border-b border-[#c0c2c1]/20 pb-1">
-                <span className="text-[#807c6b]">Distanza dai confini:</span>
+                <span className="text-[#6b6757]">Distanza dai confini:</span>
                 <span className="font-semibold text-[#2c2b26]">{selectedMunicipality.distanzaConfine}</span>
               </div>
             </div>
 
-            <p className="mt-3 text-[11px] text-[#807c6b] leading-relaxed">
+            <p className="mt-3 text-[12px] text-[#6b6757] leading-relaxed">
               Nota specifica: {selectedMunicipality.note}
+            </p>
+            <p className="mt-2 text-[12px] text-[#6b6757] leading-relaxed">
+              Valori indicativi e fittizi, non sostituiscono il Piano Regolatore vigente.
             </p>
           </div>
 
@@ -225,7 +230,7 @@ export const LuganoRegulationsTool: React.FC<LuganoRegulationsToolProps> = ({ on
               onClick={handleStartConsultation}
               className="text-[13px] font-medium text-[#2c2b26] hover:text-[#6a93c1] transition-colors cursor-pointer link-editorial"
             >
-              richiedi verifica sul tuo mappale →
+              richiedi verifica sul vostro mappale →
             </button>
           </div>
         </div>

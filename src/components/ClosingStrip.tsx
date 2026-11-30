@@ -37,23 +37,27 @@ export const ClosingStrip: React.FC<ClosingStripProps> = () => {
         </span>
       </div>
 
-      {/* Horizontal row of 10 small square thumbnails (~34-36px), centered, 8-12px gap */}
+      {/* Horizontal row of 10 small square thumbnails (~34-36px), centered on desktop, scrollable on mobile */}
       <div className="pb-20 md:pb-28">
-        <div className="flex items-center justify-center gap-2.5 sm:gap-3 overflow-x-auto py-2 no-scrollbar">
+        <div className="flex items-center justify-start sm:justify-center gap-2.5 sm:gap-3 overflow-x-auto py-2 no-scrollbar">
           {thumbnails.map((item, index) => (
-            <div
+            <button
               key={index}
+              type="button"
               onClick={() => setActiveThumb(activeThumb === index ? null : index)}
               className="relative shrink-0 cursor-pointer group"
               title={item.note}
+              aria-label={item.note}
+              aria-pressed={activeThumb === index}
             >
               <img
                 src={item.src}
                 alt={item.note}
                 referrerPolicy="no-referrer"
+                loading="lazy"
                 className="w-8 h-8 sm:w-9 sm:h-9 object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-300 ease-editorial group-hover:scale-110"
               />
-            </div>
+            </button>
           ))}
         </div>
 
@@ -65,7 +69,7 @@ export const ClosingStrip: React.FC<ClosingStripProps> = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -2 }}
               transition={{ duration: 0.2 }}
-              className="mt-3 text-center text-[11px] font-mono text-[#807c6b]"
+              className="mt-3 text-center text-[12px] font-mono text-[#6b6757]"
             >
               archivio frammento #{activeThumb + 1}: {thumbnails[activeThumb].note}
             </motion.div>

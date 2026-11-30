@@ -14,7 +14,7 @@ export const StudioAbout: React.FC = () => {
         <span className="text-[13px] sm:text-[14px] uppercase font-semibold text-[#2c2b26] tracking-signature block">
           LO STUDIO & IL METODO
         </span>
-        <p className="mt-2 text-[12px] sm:text-[13px] text-[#807c6b] max-w-[48ch] mx-auto">
+        <p className="mt-2 text-[12px] sm:text-[13px] text-[#6b6757] max-w-[48ch] mx-auto">
           Competenza tecnica, rigore svizzero e dialogo costante con gli uffici cantonali e comunali.
         </p>
       </div>
@@ -36,11 +36,11 @@ export const StudioAbout: React.FC = () => {
             Con sede in centro a Lugano, lo studio opera come interlocutore fiduciario per committenti privati, artigiani e architetti che devono affrontare una ristrutturazione complessa, un frazionamento ereditario o una nuova edificazione nel Canton Ticino.
           </p>
 
-          <p className="text-[15px] sm:text-[16px] text-[#807c6b] leading-[1.7] max-w-[60ch]">
+          <p className="text-[15px] sm:text-[16px] text-[#6b6757] leading-[1.7] max-w-[60ch]">
             Spesso l’avvio di un cantiere nel Luganese si scontra con difformità tra lo stato reale dei luoghi e le vecchie mappe catastali, oppure con vincoli di arretramento dai confini imposti dai Piani Regolatori comunali. Il nostro metodo consiste nell’anticipare ogni criticità: attraverso scansioni 3D ad alta densità e riscontri giuridici al Registro Fondiario, trasformiamo dati complessi in dossier ineccepibili.
           </p>
 
-          <div className="pt-2 text-[13px] text-[#807c6b] space-y-1 border-t border-[#c0c2c1]/40 pt-4">
+          <div className="pt-2 text-[13px] text-[#6b6757] space-y-1 border-t border-[#c0c2c1]/40 pt-4">
             <p className="font-semibold text-[#2c2b26]">Abilitazioni e Iscrizioni Ufficiali:</p>
             <p>· Membro OTIA (Ordine Ticinese Ingegneri e Architetti)</p>
             <p>· Iscritto all’Albo Geometri del Cantone Ticino</p>
@@ -64,7 +64,7 @@ export const StudioAbout: React.FC = () => {
             <div className="mt-1.5 text-[14px] font-medium text-[#2c2b26]">
               Rilievi e perizie nel Luganese
             </div>
-            <div className="text-[12px] text-[#807c6b] mt-0.5 leading-relaxed">
+            <div className="text-[13px] text-[#6b6757] mt-0.5 leading-relaxed">
               Interventi eseguiti dal 2012 su terreni scoscesi, edifici storici e lotti residenziali.
             </div>
           </div>
@@ -77,7 +77,7 @@ export const StudioAbout: React.FC = () => {
             <div className="mt-1.5 text-[14px] font-medium text-[#2c2b26]">
               Domande di costruzione approvate
             </div>
-            <div className="text-[12px] text-[#807c6b] mt-0.5 leading-relaxed">
+            <div className="text-[13px] text-[#6b6757] mt-0.5 leading-relaxed">
               Conformità tecnica e documentale in prima istanza presso gli uffici tecnici comunali.
             </div>
           </div>
@@ -90,7 +90,7 @@ export const StudioAbout: React.FC = () => {
             <div className="mt-1.5 text-[14px] font-medium text-[#2c2b26]">
               Accuratezza di scansione 3D
             </div>
-            <div className="text-[12px] text-[#807c6b] mt-0.5 leading-relaxed">
+            <div className="text-[13px] text-[#6b6757] mt-0.5 leading-relaxed">
               Strumentazione Leica Geosystems RTC360 e ricevitori GNSS multifrequenza.
             </div>
           </div>
@@ -103,7 +103,7 @@ export const StudioAbout: React.FC = () => {
             <div className="mt-1.5 text-[14px] font-medium text-[#2c2b26]">
               Copertura distrettuale
             </div>
-            <div className="text-[12px] text-[#807c6b] mt-0.5 leading-relaxed">
+            <div className="text-[13px] text-[#6b6757] mt-0.5 leading-relaxed">
               Dal centro di Lugano a Collina d’Oro, Paradiso, Massagno, Vedeggio e Malcantone.
             </div>
           </div>
