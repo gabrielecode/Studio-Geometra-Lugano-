@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-ink: #2c2b26;
+  --color-taupe: #807c6b;
+  --color-hairline: #c0c2c1;
+  --color-accent: #6a93c1;
+  --color-nearwhite: #fcfdfd;
+}
+
+:root {
+  color: #2c2b26;
+  background-color: #ffffff;
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #ffffff;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #2c2b26;
+  line-height: 1.7;
+}
+
+/* Custom premium ease curve */
+.ease-editorial {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Section label wide tracking */
+.tracking-signature {
+  letter-spacing: 0.22em;
+}
+
+/* Zero pill, zero container borders, clean image rendering */
+img {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Subtle link hover underline */
+.link-editorial {
+  position: relative;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.link-editorial::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.link-editorial:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Single line input focus */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+}

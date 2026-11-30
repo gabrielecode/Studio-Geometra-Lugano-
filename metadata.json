@@ -1,0 +1,6 @@
+{
+  "name": "Studio Geometra Lugano | Rilievi & Pratiche Edilizie",
+  "description": "Studio di geometra a Lugano per privati e piccole imprese del Luganese. Rilievi di precisione, domande di costruzione, perizie estimative e direzione lavori.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
