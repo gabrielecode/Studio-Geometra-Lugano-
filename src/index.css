@@ -22,7 +22,14 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 24px;
   background-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -77,4 +84,18 @@ img {
 /* Single line input focus */
 input:focus, textarea:focus, select:focus {
   outline: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #6a93c1;
+  outline-offset: 3px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
